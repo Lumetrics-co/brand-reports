@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tanishq — Competitive Insight</title>
+<style>
+  :root {
+    --slide-width: 1280px;
+    --slide-height: 720px;
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --accent: #3ec277;
+    --accent-tint: #eafaf1;
+    --muted: #6b6b6b;
+    --gray: #b7bcc3;
+    --gridline: #e9e9e9;
+    --c-tanishq: #3ec277;
+    --c-kalyan: #5b8fd9;
+    --c-jos: #e0a458;
+    --c-malabar: #9b6fd1;
+    --c-indriya: #4fb8c9;
+    --good: #3ec277;
+    --average: #5b8fd9;
+    --poor: #e0a458;
+    --critical: #e0685c;
+    --warn-tint: #fceceb;
+    --ig-purple: #833ab4;
+    --ig-pink: #c13584;
+    --ig-magenta: #e1306c;
+    --ig-orange: #f77737;
+    --ig-yellow: #fcaf45;
+    --ig-gradient: linear-gradient(135deg, var(--ig-purple), var(--ig-pink), var(--ig-magenta), var(--ig-orange));
+    --ig-tint: #fdf0f6;
+    --c-tanishq-ig: var(--ig-magenta);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #e5e5e5;
+    color: var(--text);
+  }
+
+  .fab {
+    position: fixed;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+    z-index: 100;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    padding: 0;
+  }
+
+  .fab:hover {
+    transform: scale(1.07);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+
+  .fab svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .fab-download { bottom: 20px; right: 20px; }
+  .fab-fullscreen { top: 20px; right: 20px; }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .slide {
+    width: var(--slide-width);
+    height: var(--slide-height);
+    background: var(--bg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    padding: 46px 60px 38px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide .logo {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    height: 20px;
+    width: auto;
+  }
+
+  .kicker {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin: 0 0 20px 0;
+    line-height: 1.15;
+  }
+
+  /* ===== Story body: two columns ===== */
+  .story-body {
+    display: flex;
+    gap: 36px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .story-body.single-col {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-col {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-label {
+    font-size: 12.5px;
+    color: var(--muted);
+    max-width: 260px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .hero-number {
+    font-size: 62px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-delta {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent-tint);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 1.3s forwards;
+  }
+
+  .rank-list {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rank-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: slideIn 0.45s ease forwards;
+  }
+
+  .rank-row:nth-child(1) { animation-delay: 0.15s; }
+  .rank-row:nth-child(2) { animation-delay: 0.25s; }
+  .rank-row:nth-child(3) { animation-delay: 0.35s; }
+  .rank-row:nth-child(4) { animation-delay: 0.45s; }
+  .rank-row:nth-child(5) { animation-delay: 0.55s; }
+
+  .rank-row.hero-row {
+    background: var(--accent-tint);
+    font-weight: 700;
+  }
+
+  .rank-logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--gridline);
+  }
+
+  .rank-row.hero-row .rank-logo {
+    width: 30px;
+    height: 30px;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .rank-name {
+    color: var(--text);
+  }
+
+  .rank-row:not(.hero-row) .rank-name { color: var(--muted); }
+
+  .rank-videos {
+    margin-left: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .rank-value {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  .rank-row:not(.hero-row) .rank-value { color: var(--text); font-weight: 600; }
+
+  /* ===== Chart column ===== */
+  .chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .chart-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .chart-heading span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .scatter {
+    width: 100%;
+    flex: 1;
+    display: block;
+  }
+
+  .axis-line {
+    stroke: #c3c2b7;
+    stroke-width: 1.5;
+  }
+
+  .axis-line.animate {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.7s ease 0.1s forwards;
+  }
+
+  .gridline {
+    stroke: var(--gridline);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .tick {
+    font-size: 10.5px;
+    fill: var(--muted);
+  }
+
+  .axis-title {
+    font-size: 11px;
+    fill: var(--muted);
+    font-weight: 600;
+  }
+
+  .dot-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: pop 0.55s cubic-bezier(.34,1.56,.64,1) forwards;
+    fill: #fff;
+  }
+
+  .dot-ring.hero { stroke: var(--accent); stroke-width: 2.5; }
+  .dot-ring.competitor { stroke: var(--gridline); stroke-width: 1.5; }
+
+  .logo-mark {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    clip-path: circle(50%);
+    animation: pop 0.55s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+
+  .dot-value {
+    font-size: 12.5px;
+    fill: var(--accent);
+    font-weight: 700;
+    opacity: 0;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  /* ===== Shared brand legend (slide 2) ===== */
+  .brand-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 4px 0 10px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .brand-legend .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brand-legend .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .brand-legend img {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  /* ===== Pie grid (slide 2) ===== */
+  .pie-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .pie-divider {
+    width: 1px;
+    align-self: stretch;
+    margin: 20px 4px;
+    background: var(--gridline);
+  }
+
+  .pie-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pie-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .pie-title span {
+    display: block;
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .donut-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .donut-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .pie-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .pie-center .leader-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .pie-center .leader-pct {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .donut-seg {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  /* ===== Funnel x Sentiment grid (slide 3) ===== */
+  .funnel-layout {
+    display: flex;
+    gap: 28px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .funnel-grid-col {
+    width: 460px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: 118px repeat(3, 1fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .funnel-grid .col-head {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 6px;
+  }
+
+  .funnel-grid .row-label {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .grid-cell {
+    border: none;
+    border-radius: 10px;
+    padding: 16px 8px;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    opacity: 0;
+    animation: fadeUp 0.4s ease forwards;
+    font-family: inherit;
+  }
+
+  .grid-cell:hover { transform: translateY(-2px); }
+
+  .grid-cell.active {
+    box-shadow: 0 0 0 3px var(--accent) inset;
+  }
+
+  .grid-cell .cell-hint {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .comment-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .comment-panel {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid var(--gridline);
+    border-radius: 10px;
+    padding: 16px 20px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .comment-panel-tag {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .comment-panel-tag span {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 20px;
+  }
+
+  .comment-item {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gridline);
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .comment-item:last-child { border-bottom: none; }
+
+  .comment-empty {
+    color: var(--muted);
+    font-size: 13.5px;
+    font-style: italic;
+  }
+
+  /* ===== Channel Health slide (slide 4) ===== */
+  .channel-slide-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .health-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 16px 22px;
+    background: #fafafa;
+    border-radius: 10px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .health-score-block {
+    flex-shrink: 0;
+    text-align: center;
+    padding-right: 28px;
+    border-right: 1px solid var(--gridline);
+  }
+
+  .health-score-value {
+    font-size: 50px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .health-score-value .of100 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .health-score-value .hero-number {
+    font-size: 50px;
+    color: var(--text);
+  }
+
+  .health-score-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    max-width: 140px;
+    line-height: 1.3;
+  }
+
+  .health-bar-wrap { flex: 1; }
+
+  .health-bar-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .health-bar {
+    display: flex;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #eee;
+  }
+
+  .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  .seg-good { background: var(--good); }
+  .seg-average { background: var(--average); }
+  .seg-poor { background: var(--poor); }
+  .seg-critical { background: var(--critical); }
+
+  .health-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .health-legend .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .health-legend b { color: var(--text); }
+
+  .waste-row {
+    display: flex;
+    gap: 22px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .waste-col {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--gridline);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .waste-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .waste-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .funnel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+
+  .funnel-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text);
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--gridline);
+  }
+
+  .funnel-row b { font-variant-numeric: tabular-nums; }
+  .funnel-row:last-child { border-bottom: none; }
+
+  .warn-hero-wrap {
+    text-align: center;
+    margin: 6px 0 10px;
+  }
+
+  .warn-hero {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--critical);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .warn-hero-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .warn-callout {
+    margin-top: auto;
+    padding: 10px 12px;
+    border-left: 3px solid var(--critical);
+    background: var(--warn-tint);
+    font-size: 12px;
+    line-height: 1.42;
+    color: var(--text);
+  }
+
+  .warn-callout strong { color: var(--critical); }
+
+  .engagement-visual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .engagement-visual .dot-cell {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--critical);
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  /* ===== Parameter winners slide (slide 5) ===== */
+  .params-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .params-note b { color: var(--text); }
+
+  .param-board {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .param-row {
+    display: grid;
+    grid-template-columns: 18px 150px 1fr 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    opacity: 0;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  .param-row.winner { background: var(--accent-tint); }
+
+  .param-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gray);
+  }
+
+  .param-row.winner .param-dot { background: var(--accent); }
+
+  .param-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .param-leader { color: var(--text); }
+  .param-leader .val { font-weight: 800; color: var(--accent); margin-left: 3px; }
+
+  .param-runner { color: var(--muted); }
+  .param-runner .val { font-weight: 600; color: var(--text); margin-left: 3px; }
+
+  .param-dev {
+    text-align: right;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .param-row.winner .param-dev { color: var(--accent); }
+
+  .formula-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 14px 0 8px;
+  }
+
+  .formula-title span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .formula-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .formula-chip {
+    background: #fafafa;
+    border: 1px solid var(--gridline);
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 11.5px;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.35s ease forwards;
+  }
+
+  .formula-chip b { font-weight: 700; }
+
+  .formula-chip.winner {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ===== Takeaway bar ===== */
+  .takeaway-bar {
+    margin-top: 18px;
+    padding: 12px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-tint);
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.5s ease 1.5s forwards;
+  }
+
+  .takeaway-bar strong { color: var(--accent); }
+
+  /* ===== Title cover slide ===== */
+  .title-cover {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, var(--accent-tint) 100%);
+  }
+
+  .cover-logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 34px;
+    opacity: 0;
+    animation: pop 0.6s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+
+  .cover-logo-card {
+    background: #f7f1e3;
+    padding: 14px 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+  }
+
+  .cover-logo-card img { height: 40px; display: block; }
+
+  .cover-x {
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+
+  .cover-lumetrics-card {
+    background: #fff;
+    padding: 14px 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+    border: 1px solid var(--gridline);
+    display: flex;
+    align-items: center;
+  }
+
+  .cover-lumetrics-card img { height: 28px; display: block; }
+
+  .cover-kicker {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.25s forwards;
+  }
+
+  .cover-title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.18;
+    margin: 0 0 18px;
+    max-width: 820px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.4s forwards;
+  }
+
+  .cover-title .hl { color: var(--accent); }
+
+  .cover-subtitle {
+    font-size: 16.5px;
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.55;
+    margin: 0 0 34px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.55s forwards;
+  }
+
+  .cover-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-top: 20px;
+    border-top: 1px solid var(--gridline);
+    width: 100%;
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.7s forwards;
+  }
+
+  /* ===== Conclusion slide ===== */
+  .verdict-row {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .verdict-card {
+    flex: 1;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+    border: 1px solid var(--gridline);
+  }
+
+  .verdict-card.strength { background: var(--accent-tint); border-color: var(--accent); }
+  .verdict-card.risk { background: var(--warn-tint); border-color: var(--critical); }
+  .verdict-card.opportunity { background: #eef4fc; border-color: var(--average); }
+
+  .verdict-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .verdict-card.strength .verdict-icon { background: var(--accent); }
+  .verdict-card.risk .verdict-icon { background: var(--critical); }
+  .verdict-card.opportunity .verdict-icon { background: var(--average); }
+
+  .verdict-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .verdict-card.strength .verdict-title { color: var(--accent); }
+  .verdict-card.risk .verdict-title { color: var(--critical); }
+  .verdict-card.opportunity .verdict-title { color: #2a5f9e; }
+
+  .verdict-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .verdict-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .verdict-list li {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .verdict-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .verdict-list b { font-weight: 800; }
+
+  .verdict-bottom-line {
+    margin-top: 20px;
+    padding: 18px 24px;
+    background: var(--text);
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .verdict-bottom-line strong { color: var(--accent); }
+  .verdict-bottom-line .sub {
+    display: block;
+    font-size: 12px;
+    color: #b9b9b9;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  /* ===== Instagram-themed slides ===== */
+  .slide.ig-theme {
+    --accent: var(--ig-magenta);
+    --accent-tint: var(--ig-tint);
+  }
+
+  .ig-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--ig-gradient);
+  }
+
+  .ig-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ig-badge .ig-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ig-gradient);
+    display: inline-block;
+  }
+
+  /* ===== Platform source footer ===== */
+  .platform-footer {
+    position: absolute;
+    bottom: 16px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .platform-footer .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .platform-footer .dot.yt { background: #ff0000; }
+  .platform-footer .dot.ig { background: var(--ig-gradient); }
+  .platform-footer .dot.both { background: linear-gradient(90deg, #ff0000 50%, var(--ig-magenta) 50%); }
+
+  /* ===== Keyframes ===== */
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes pop {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  body.fs-mode { background: #000; }
+  body.fs-mode .fab { display: none; }
+
+  body.fs-mode .deck {
+    height: 100vh;
+    padding: 0;
+    gap: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+  }
+
+  body.fs-mode .slide {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    box-shadow: none;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  @media print {
+    body { background: #fff; margin: 0; }
+    .fab { display: none; }
+    .deck { padding: 0; gap: 0; }
+    .slide {
+      box-shadow: none;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .hero-delta, .rank-row, .dot-ring, .logo-mark, .dot-value,
+    .donut-wrap, .donut-seg, .grid-cell,
+    .health-row, .seg, .waste-col, .dot-cell,
+    .param-row, .formula-chip,
+    .cover-logo-row, .cover-kicker, .cover-title, .cover-subtitle, .cover-meta,
+    .verdict-card, .verdict-bottom-line,
+    .takeaway-bar, .axis-line.animate {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    /* Only the draw-in axis lines use stroke-dashoffset as an animation progress
+       value (0 = fully drawn). Donut segments use it to encode each slice's fixed
+       rotational position on the circle — forcing it to 0 for print would collapse
+       every segment to the same start angle, breaking the pie geometry. */
+    .axis-line.animate {
+      stroke-dashoffset: 0 !important;
+    }
+    @page { size: 1280px 720px; margin: 0; }
+  }
+
+  .pbar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 12px; align-content: start; flex: 1; min-height: 0; }
+  .pbar-card { border: 1px solid #ececec; border-radius: 8px; padding: 7px 10px 6px; background: #fff; }
+  .pbar-title { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; color: var(--text); margin-bottom: 4px; }
+  .pbar-tag { font-size: 9.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .pbar-tag.sig { color: var(--accent); }
+  .ig-theme .pbar-tag.sig { color: var(--ig-magenta); }
+  .pbar-row { display: grid; grid-template-columns: 124px 1fr 38px; align-items: center; gap: 6px; height: 17px; font-size: 10.5px; color: var(--muted); }
+  .pbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pbar-track { height: 8px; background: #f1f3f5; border-radius: 4px; overflow: hidden; display: block; }
+  .pbar-fill { display: block; height: 100%; background: #cfd6dd; border-radius: 4px; }
+  .pbar-fill.lead { background: var(--accent); }
+  .ig-theme .pbar-fill.lead { background: var(--ig-magenta); }
+  .pbar-row.na .pbar-fill { background: #e3e6ea; }
+  .pbar-val { text-align: right; font-weight: 700; color: var(--text); }
+  .pbar-note { border: 1px dashed #d9dde2; border-radius: 8px; padding: 9px 12px; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+  .pbar-note b { color: var(--text); }
+</style>
+</head>
+<body>
+
+  <button class="fab fab-fullscreen" id="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+    <svg id="fs-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="8 3 3 3 3 8"></polyline>
+      <polyline points="16 3 21 3 21 8"></polyline>
+      <polyline points="3 16 3 21 8 21"></polyline>
+      <polyline points="21 16 21 21 16 21"></polyline>
+    </svg>
+    <svg id="fs-icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <polyline points="3 8 8 8 8 3"></polyline>
+      <polyline points="21 8 16 8 16 3"></polyline>
+      <polyline points="3 16 8 16 8 21"></polyline>
+      <polyline points="21 16 16 16 16 21"></polyline>
+    </svg>
+  </button>
+
+  <button class="fab fab-download" onclick="window.print()" title="Download as PDF" aria-label="Download as PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <path d="M5 19h14"></path>
+    </svg>
+  </button>
+
+  <div class="deck">
+
+    <section class="slide title-cover">
+      <div class="cover-logo-row">
+        <div class="cover-logo-card">
+          <img src="assets/brand-logos-tanishq/tanishq.jpg" alt="Tanishq">
+        </div>
+        <span class="cover-x">&times;</span>
+        <div class="cover-lumetrics-card">
+          <img src="assets/lumetrics-logo.svg" alt="Lumetrics">
+        </div>
+      </div>
+      <div class="cover-kicker">Sneak Peek</div>
+      <h1 class="cover-title">Tanishq's <span class="hl">Video Strategy</span>, Decoded</h1>
+      <p class="cover-subtitle">What's winning, what's wasting budget, and the data-backed formula for the next video — a full-funnel video intelligence briefing powered by Lumetrics.</p>
+      <div class="cover-meta">Competitive Insight &middot; Share of Voice &amp; Mind &middot; Comment Sentiment &middot; Channel Health &middot; Content Deepdive</div>
+      <div class="platform-footer"><span class="dot both"></span>YouTube Data &middot; Instagram Data &middot; Lumetrics</div>
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Competitive Insight &middot; Jewellery &middot; YouTube &middot; Videos with 10K+ Views &middot; 1 Jul &ndash; 30 Sep 2026</div>
+      <h1>Tanishq Is a Close Second on Engagement — Malabar Edges Ahead</h1>
+
+      <div class="story-body">
+
+        <div class="stat-col">
+          <div class="hero-label">Avg. engagement on videos with 10K+ views</div>
+          <div class="hero-number" data-target="1423" data-decimals="0">0</div>
+          <div class="hero-delta">#2 of 5 &middot; 10% behind Malabar &middot; 29&times; Kalyan</div>
+
+          <div class="rank-list">
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/malabar.jpg" alt="Malabar Gold &amp; Diamonds">
+              <span class="rank-name">Malabar Gold &amp; Diamonds</span>
+              <span class="rank-videos">8 videos</span>
+              <span class="rank-value">1,578.00</span>
+            </div>
+            <div class="rank-row hero-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/tanishq.jpg" alt="Tanishq">
+              <span class="rank-name">Tanishq</span>
+              <span class="rank-videos">19 videos</span>
+              <span class="rank-value">1,423.21</span>
+            </div>
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/indriya.jpg" alt="Indriya">
+              <span class="rank-name">Indriya</span>
+              <span class="rank-videos">79 videos</span>
+              <span class="rank-value">910.08</span>
+            </div>
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/kalyan.jpg" alt="Kalyan Jewellers">
+              <span class="rank-name">Kalyan Jewellers</span>
+              <span class="rank-videos">22 videos</span>
+              <span class="rank-value">49.64</span>
+            </div>
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/josalukkas.jpg" alt="Jos Alukkas">
+              <span class="rank-name">Jos Alukkas</span>
+              <span class="rank-videos">0 videos</span>
+              <span class="rank-value">0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-col">
+          <div class="chart-heading">Reach vs. Resonance <span>— videos with 10K&ndash;1M+ views, by brand</span></div>
+          <svg class="scatter" viewBox="0 0 640 364" preserveAspectRatio="xMidYMid meet">
+            <!-- gridlines -->
+            <line class="gridline" x1="60" y1="160" x2="620" y2="160"></line>
+            <text class="tick" x="52" y="164" text-anchor="end">900</text>
+            <line class="gridline" x1="60" y1="20" x2="620" y2="20"></line>
+            <text class="tick" x="52" y="24" text-anchor="end">1,800</text>
+
+            <!-- axes -->
+            <line class="axis-line animate" pathLength="1" x1="60" y1="20" x2="60" y2="300"></line>
+            <line class="axis-line animate" pathLength="1" x1="60" y1="300" x2="620" y2="300"></line>
+
+            <!-- x ticks -->
+            <text class="tick" x="60" y="330" text-anchor="middle">0</text>
+            <text class="tick" x="184" y="330" text-anchor="middle">20</text>
+            <text class="tick" x="309" y="330" text-anchor="middle">40</text>
+            <text class="tick" x="433" y="330" text-anchor="middle">60</text>
+            <text class="tick" x="558" y="330" text-anchor="middle">80</text>
+
+            <text class="axis-title" x="340" y="356" text-anchor="middle">Videos with 10K+ views (reach) &#8594;</text>
+            <text class="axis-title" x="-160" y="16" text-anchor="middle" transform="rotate(-90)">Avg. engagement &#8594;</text>
+
+            <!-- data points: cx,cy computed from (videos 10K+, avgEngagement), domain x:0-90, y:0-1800 -->
+            <!-- Kalyan Jewellers (22, 49.64) -->
+            <circle class="dot-ring competitor" cx="197" cy="292" r="16" style="animation-delay:0.70s"></circle>
+            <image class="logo-mark" x="184" y="279" width="26" height="26" href="assets/brand-logos-tanishq/kalyan.jpg" style="animation-delay:0.70s"></image>
+            <!-- Jos Alukkas (0, 0.00) -->
+            <circle class="dot-ring competitor" cx="60" cy="300" r="16" style="animation-delay:0.75s"></circle>
+            <image class="logo-mark" x="47" y="287" width="26" height="26" href="assets/brand-logos-tanishq/josalukkas.jpg" style="animation-delay:0.75s"></image>
+            <!-- Malabar Gold & Diamonds (8, 1,578.00) -->
+            <circle class="dot-ring competitor" cx="110" cy="55" r="16" style="animation-delay:0.80s"></circle>
+            <image class="logo-mark" x="97" y="42" width="26" height="26" href="assets/brand-logos-tanishq/malabar.jpg" style="animation-delay:0.80s"></image>
+            <!-- Indriya (79, 910.08) -->
+            <circle class="dot-ring competitor" cx="552" cy="158" r="16" style="animation-delay:0.85s"></circle>
+            <image class="logo-mark" x="539" y="145" width="26" height="26" href="assets/brand-logos-tanishq/indriya.jpg" style="animation-delay:0.85s"></image>
+            <!-- Tanishq — the hero -->
+            <circle class="dot-ring hero" cx="178" cy="79" r="22" style="animation-delay:0.6s"></circle>
+            <image class="logo-mark" x="159" y="60" width="38" height="38" href="assets/brand-logos-tanishq/tanishq.jpg" style="animation-delay:0.6s"></image>
+            <text class="dot-value" x="178" y="123" text-anchor="middle" style="animation-delay:0.95s">1,423</text>
+          </svg>
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>Malabar (1,578)</strong> earns slightly more engagement per video than <strong>Tanishq (1,423)</strong> — from just 8 videos against Tanishq's 19. <strong>Kalyan</strong> has 22 videos past 10K views but only <strong>50</strong> engagement each (29&times; less than Tanishq), while <strong>Indriya</strong> needs 79 videos to reach 910. Averages combine the 10K&ndash;100K, 100K&ndash;1M and 1M+ tiers.
+      </div>
+
+      <div class="platform-footer"><span class="dot yt"></span>YouTube Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Brand Health &middot; Share of Voice &amp; Mind &middot; YouTube &middot; 1 Jul &ndash; 30 Sep 2026</div>
+      <h1>Share of Voice &amp; Mind: Lifetime vs. Current Period</h1>
+
+      <div class="story-body single-col">
+
+        <div class="brand-legend">
+          <span class="item"><span class="swatch" style="background:var(--c-tanishq)"></span><img src="assets/brand-logos-tanishq/tanishq.jpg" alt="">Tanishq</span>
+          <span class="item"><span class="swatch" style="background:var(--c-kalyan)"></span><img src="assets/brand-logos-tanishq/kalyan.jpg" alt="">Kalyan Jewellers</span>
+          <span class="item"><span class="swatch" style="background:var(--c-jos)"></span><img src="assets/brand-logos-tanishq/josalukkas.jpg" alt="">Jos Alukkas</span>
+          <span class="item"><span class="swatch" style="background:var(--c-malabar)"></span><img src="assets/brand-logos-tanishq/malabar.jpg" alt="">Malabar Gold &amp; Diamonds</span>
+          <span class="item"><span class="swatch" style="background:var(--c-indriya)"></span><img src="assets/brand-logos-tanishq/indriya.jpg" alt="">Indriya</span>
+        </div>
+
+        <div class="pie-grid">
+
+          <!-- SOV Lifetime -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Voice <span>&middot; Lifetime</span></div>
+            <div class="donut-wrap" style="animation-delay:0.15s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq)" stroke-width="20" stroke-dasharray="136.50 209.07" stroke-dashoffset="0" style="animation-delay:0.30s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="59.78 285.79" stroke-dashoffset="-136.50" style="animation-delay:0.35s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="13.72 331.86" stroke-dashoffset="-196.29" style="animation-delay:0.40s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="110.48 235.09" stroke-dashoffset="-210.01" style="animation-delay:0.45s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="25.09 320.49" stroke-dashoffset="-320.49" style="animation-delay:0.50s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Tanishq</div>
+                <div class="leader-pct">39.50%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOV Current -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Voice <span>&middot; 1 Jul&ndash;30 Sep 2026</span></div>
+            <div class="donut-wrap" style="animation-delay:0.3s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq)" stroke-width="20" stroke-dasharray="146.42 199.15" stroke-dashoffset="0" style="animation-delay:0.45s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="153.30 192.28" stroke-dashoffset="-146.42" style="animation-delay:0.50s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="0.00 345.58" stroke-dashoffset="-299.72" style="animation-delay:0.55s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="32.24 313.33" stroke-dashoffset="-299.72" style="animation-delay:0.60s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="13.62 331.96" stroke-dashoffset="-331.96" style="animation-delay:0.65s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Kalyan</div>
+                <div class="leader-pct">44.36%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pie-divider"></div>
+
+          <!-- SOM Lifetime -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Mind <span>&middot; Lifetime</span></div>
+            <div class="donut-wrap" style="animation-delay:0.45s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq)" stroke-width="20" stroke-dasharray="122.54 223.03" stroke-dashoffset="0" style="animation-delay:0.60s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="9.71 335.86" stroke-dashoffset="-122.54" style="animation-delay:0.65s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="19.18 326.40" stroke-dashoffset="-132.25" style="animation-delay:0.70s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="119.71 225.87" stroke-dashoffset="-151.43" style="animation-delay:0.75s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="74.40 271.17" stroke-dashoffset="-271.14" style="animation-delay:0.80s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Tanishq</div>
+                <div class="leader-pct">35.46%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOM Current -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Mind <span>&middot; 1 Jul&ndash;30 Sep 2026</span></div>
+            <div class="donut-wrap" style="animation-delay:0.6s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq)" stroke-width="20" stroke-dasharray="84.56 261.01" stroke-dashoffset="0" style="animation-delay:0.75s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="4.01 341.57" stroke-dashoffset="-84.56" style="animation-delay:0.80s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="0.03 345.54" stroke-dashoffset="-88.57" style="animation-delay:0.85s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="42.54 303.03" stroke-dashoffset="-88.61" style="animation-delay:0.90s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="214.46 131.11" stroke-dashoffset="-131.15" style="animation-delay:0.95s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Indriya</div>
+                <div class="leader-pct">62.06%</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>Tanishq's Voice Share holds near 40%</strong> (39.50% &rarr; 42.37%) and Kalyan edges ahead in the period (44.36%) — but <strong>Tanishq's Mind Share slides</strong> from 35.46% to 24.47% as Indriya surges (21.53% &rarr; 62.06%) on just 3.94% of Voice. Lifetime Mind Share rewarded Tanishq's reach; this quarter it didn't.
+      </div>
+
+      <div class="platform-footer"><span class="dot yt"></span>YouTube Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Audience Sentiment &middot; Marketing Funnel &middot; Comment Analysis</div>
+      <h1>Where Comments Turn Positive, Neutral, or Negative</h1>
+
+      <div class="story-body">
+
+        <div class="funnel-grid-col">
+          <div class="funnel-grid">
+            <div></div>
+            <div class="col-head">Negative</div>
+            <div class="col-head">Neutral</div>
+            <div class="col-head">Positive</div>
+
+            <div class="row-label">Purchase</div>
+            <button class="grid-cell" data-key="purchase-negative" style="background:rgba(224,104,92,0.12);animation-delay:0.10s">0<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-key="purchase-neutral" style="background:rgba(122,149,196,0.12);animation-delay:0.15s">0<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-key="purchase-positive" style="background:rgba(62,194,119,0.12);animation-delay:0.20s">0<span class="cell-hint">comments</span></button>
+
+            <div class="row-label">Consideration</div>
+            <button class="grid-cell" data-key="consideration-negative" style="background:rgba(224,104,92,0.21);animation-delay:0.25s">3<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-key="consideration-neutral" style="background:rgba(122,149,196,0.47);animation-delay:0.30s">9<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-key="consideration-positive" style="background:rgba(62,194,119,0.12);animation-delay:0.35s">0<span class="cell-hint">comments</span></button>
+
+            <div class="row-label">Awareness</div>
+            <button class="grid-cell" data-key="awareness-negative" style="background:rgba(224,104,92,0.75);color:#fff;animation-delay:0.40s">20<span class="cell-hint" style="color:rgba(255,255,255,0.85)">comments</span></button>
+            <button class="grid-cell" data-key="awareness-neutral" style="background:rgba(122,149,196,0.75);color:#fff;animation-delay:0.45s">16<span class="cell-hint" style="color:rgba(255,255,255,0.85)">comments</span></button>
+            <button class="grid-cell" data-key="awareness-positive" style="background:rgba(62,194,119,0.75);color:#fff;animation-delay:0.50s">32<span class="cell-hint" style="color:rgba(255,255,255,0.85)">comments</span></button>
+          </div>
+        </div>
+
+        <div class="comment-col">
+          <div class="chart-heading">Real Comments <span>— click a cell to load 5 examples</span></div>
+          <div class="comment-panel" id="comment-panel"></div>
+        </div>
+
+      </div>
+
+      <div class="platform-footer"><span class="dot yt"></span>YouTube Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Brand Analysis &middot; Channel Health &middot; YouTube SEO Audit</div>
+      <h1>A 45/100 Channel Score — And Where the Budget Is Leaking</h1>
+
+      <div class="channel-slide-body">
+
+        <div class="health-row" style="animation-delay:0.1s">
+          <div class="health-score-block">
+            <div class="health-score-value"><span class="hero-number" data-target="45" data-decimals="0">0</span><span class="of100">/100</span></div>
+            <div class="health-score-label">Channel Health Score &middot; avg. SEO optimization across 187 videos, lifetime</div>
+          </div>
+          <div class="health-bar-wrap">
+            <div class="health-bar-title">Video Score Distribution</div>
+            <div class="health-bar">
+              <div class="seg seg-good" style="width:0%;animation-delay:0.3s"></div>
+              <div class="seg seg-average" style="width:16.0%;animation-delay:0.35s">30</div>
+              <div class="seg seg-poor" style="width:71.7%;animation-delay:0.4s">134</div>
+              <div class="seg seg-critical" style="width:12.3%;animation-delay:0.45s">23</div>
+            </div>
+            <div class="health-legend">
+              <span><span class="dot" style="background:var(--good)"></span>Good (80&ndash;100): <b>0</b></span>
+              <span><span class="dot" style="background:var(--average)"></span>Average (55&ndash;79): <b>30</b></span>
+              <span><span class="dot" style="background:var(--poor)"></span>Poor (30&ndash;54): <b>134</b></span>
+              <span><span class="dot" style="background:var(--critical)"></span>Critical (0&ndash;29): <b>23</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="waste-row">
+
+          <div class="waste-col" style="animation-delay:0.2s">
+            <div class="waste-title">Where the Ad Spend Leaks</div>
+            <div class="waste-subtitle">1 Jul &ndash; 30 Sep 2026 &middot; Cost-Benefit Analysis</div>
+            <div class="funnel-list">
+              <div class="funnel-row"><span>Videos created</span><b>39</b></div>
+              <div class="funnel-row"><span>Crossed 10,000 views</span><b>19</b></div>
+              <div class="funnel-row"><span>Stuck under 10,000 views</span><b>20</b></div>
+              <div class="funnel-row"><span>Spend on those 20 (&#8377;8,000/video)</span><b>&#8377;1,60,000</b></div>
+              <div class="funnel-row"><span>Views earned by those 20</span><b>101,383</b></div>
+            </div>
+            <div class="warn-hero-wrap">
+              <div class="warn-hero hero-number" data-target="1.58" data-decimals="2" data-prefix="&#8377;">0</div>
+              <div class="warn-hero-label">cost per view on underperforming videos</div>
+            </div>
+            <div class="warn-callout">
+              <strong>&#8377;1,60,000 spent, only 101,383 views back.</strong> Half of this period's videos (20 of 39) never cleared 10,000 views — poor YouTube SEO is burning budget on content the algorithm never surfaces.
+            </div>
+          </div>
+
+          <div class="waste-col" style="animation-delay:0.35s">
+            <div class="waste-title">Engagement Below 0.5%</div>
+            <div class="waste-subtitle">1 Jul &ndash; 30 Sep 2026 &middot; all 39 videos published</div>
+            <div class="warn-hero-wrap">
+              <div class="warn-hero hero-number" data-target="39" data-decimals="0" data-suffix="/39">0</div>
+              <div class="warn-hero-label">videos with engagement rate under 0.5%</div>
+            </div>
+            <div class="engagement-visual"><span class="dot-cell" style="animation-delay:0.600s"></span><span class="dot-cell" style="animation-delay:0.606s"></span><span class="dot-cell" style="animation-delay:0.612s"></span><span class="dot-cell" style="animation-delay:0.618s"></span><span class="dot-cell" style="animation-delay:0.624s"></span><span class="dot-cell" style="animation-delay:0.630s"></span><span class="dot-cell" style="animation-delay:0.636s"></span><span class="dot-cell" style="animation-delay:0.642s"></span><span class="dot-cell" style="animation-delay:0.648s"></span><span class="dot-cell" style="animation-delay:0.654s"></span><span class="dot-cell" style="animation-delay:0.660s"></span><span class="dot-cell" style="animation-delay:0.666s"></span><span class="dot-cell" style="animation-delay:0.672s"></span><span class="dot-cell" style="animation-delay:0.678s"></span><span class="dot-cell" style="animation-delay:0.684s"></span><span class="dot-cell" style="animation-delay:0.690s"></span><span class="dot-cell" style="animation-delay:0.696s"></span><span class="dot-cell" style="animation-delay:0.702s"></span><span class="dot-cell" style="animation-delay:0.708s"></span><span class="dot-cell" style="animation-delay:0.714s"></span><span class="dot-cell" style="animation-delay:0.720s"></span><span class="dot-cell" style="animation-delay:0.726s"></span><span class="dot-cell" style="animation-delay:0.732s"></span><span class="dot-cell" style="animation-delay:0.738s"></span><span class="dot-cell" style="animation-delay:0.744s"></span><span class="dot-cell" style="animation-delay:0.750s"></span><span class="dot-cell" style="animation-delay:0.756s"></span><span class="dot-cell" style="animation-delay:0.762s"></span><span class="dot-cell" style="animation-delay:0.768s"></span><span class="dot-cell" style="animation-delay:0.774s"></span><span class="dot-cell" style="animation-delay:0.780s"></span><span class="dot-cell" style="animation-delay:0.786s"></span><span class="dot-cell" style="animation-delay:0.792s"></span><span class="dot-cell" style="animation-delay:0.798s"></span><span class="dot-cell" style="animation-delay:0.804s"></span><span class="dot-cell" style="animation-delay:0.810s"></span><span class="dot-cell" style="animation-delay:0.816s"></span><span class="dot-cell" style="animation-delay:0.822s"></span><span class="dot-cell" style="animation-delay:0.828s"></span></div>
+            <div class="warn-callout">
+              <strong>Every single video published this period fell short of 0.5% engagement</strong> (best: 0.02%) — even the three that crossed 48M, 72M and 206M views. Huge reach, almost no on-video reaction.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="platform-footer"><span class="dot yt"></span>YouTube Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Content Deepdive &middot; Advanced Analytics &middot; Engagement Rate by Option</div>
+      <h1>Engagement by Option — All 11 YouTube Parameters</h1>
+
+      <div class="story-body single-col">
+
+        <div class="params-note">Dissected sample: <b>20 videos</b> (top performing). Average engagement rate for every option of the 11 defined parameters.</div>
+
+        <div class="pbar-grid">
+          <div class="pbar-card"><div class="pbar-title"><b>Category</b><span class="pbar-tag">+13.9%</span></div><div class="pbar-row"><span class="pbar-label" title="Product Demo">Product Demo</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.89%</span></div><div class="pbar-row"><span class="pbar-label" title="Storytelling">Storytelling</span><span class="pbar-track"><span class="pbar-fill" style="width:87.8%"></span></span><span class="pbar-val">1.66%</span></div><div class="pbar-row"><span class="pbar-label" title="Education">Education</span><span class="pbar-track"><span class="pbar-fill" style="width:87.8%"></span></span><span class="pbar-val">1.66%</span></div><div class="pbar-row"><span class="pbar-label" title="Entertainment">Entertainment</span><span class="pbar-track"><span class="pbar-fill" style="width:79.4%"></span></span><span class="pbar-val">1.50%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Content Lifespan</b><span class="pbar-tag">+14.0%</span></div><div class="pbar-row"><span class="pbar-label" title="Evergreen">Evergreen</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.96%</span></div><div class="pbar-row"><span class="pbar-label" title="Hybrid">Hybrid</span><span class="pbar-track"><span class="pbar-fill" style="width:87.8%"></span></span><span class="pbar-val">1.72%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Format Archetype</b><span class="pbar-tag">+3.8%</span></div><div class="pbar-row"><span class="pbar-label" title="Product Demo">Product Demo</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.92%</span></div><div class="pbar-row"><span class="pbar-label" title="Case Study">Case Study</span><span class="pbar-track"><span class="pbar-fill" style="width:96.4%"></span></span><span class="pbar-val">1.85%</span></div><div class="pbar-row"><span class="pbar-label" title="Comparison Versus">Comparison Versus</span><span class="pbar-track"><span class="pbar-fill" style="width:96.4%"></span></span><span class="pbar-val">1.85%</span></div><div class="pbar-row"><span class="pbar-label" title="Explainer">Explainer</span><span class="pbar-track"><span class="pbar-fill" style="width:83.9%"></span></span><span class="pbar-val">1.61%</span></div><div class="pbar-row"><span class="pbar-label" title="Storytelling">Storytelling</span><span class="pbar-track"><span class="pbar-fill" style="width:79.2%"></span></span><span class="pbar-val">1.52%</span></div><div class="pbar-row"><span class="pbar-label" title="Interview">Interview</span><span class="pbar-track"><span class="pbar-fill" style="width:77.6%"></span></span><span class="pbar-val">1.49%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Primary Hook Type</b><span class="pbar-tag">+0.0%</span></div><div class="pbar-row"><span class="pbar-label" title="Story Opening">Story Opening</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.88%</span></div><div class="pbar-row"><span class="pbar-label" title="Visual Surprise">Visual Surprise</span><span class="pbar-track"><span class="pbar-fill" style="width:100.0%"></span></span><span class="pbar-val">1.88%</span></div><div class="pbar-row"><span class="pbar-label" title="Question">Question</span><span class="pbar-track"><span class="pbar-fill" style="width:88.8%"></span></span><span class="pbar-val">1.67%</span></div><div class="pbar-row"><span class="pbar-label" title="Curiosity Gap">Curiosity Gap</span><span class="pbar-track"><span class="pbar-fill" style="width:86.2%"></span></span><span class="pbar-val">1.62%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Narrative Structure</b><span class="pbar-tag">+2.2%</span></div><div class="pbar-row"><span class="pbar-label" title="Pure Narrative">Pure Narrative</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.89%</span></div><div class="pbar-row"><span class="pbar-label" title="Comparison Versus">Comparison Versus</span><span class="pbar-track"><span class="pbar-fill" style="width:97.9%"></span></span><span class="pbar-val">1.85%</span></div><div class="pbar-row"><span class="pbar-label" title="Problem-Solution">Problem-Solution</span><span class="pbar-track"><span class="pbar-fill" style="width:96.3%"></span></span><span class="pbar-val">1.82%</span></div><div class="pbar-row"><span class="pbar-label" title="Before-After-Bridge">Before-After-Bridge</span><span class="pbar-track"><span class="pbar-fill" style="width:92.6%"></span></span><span class="pbar-val">1.75%</span></div><div class="pbar-row"><span class="pbar-label" title="Case Study">Case Study</span><span class="pbar-track"><span class="pbar-fill" style="width:89.4%"></span></span><span class="pbar-val">1.69%</span></div><div class="pbar-row"><span class="pbar-label" title="Tutorial Step-by-step">Tutorial Step-by-step</span><span class="pbar-track"><span class="pbar-fill" style="width:85.2%"></span></span><span class="pbar-val">1.61%</span></div><div class="pbar-row"><span class="pbar-label" title="Listicle">Listicle</span><span class="pbar-track"><span class="pbar-fill" style="width:78.8%"></span></span><span class="pbar-val">1.49%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Movements Used</b><span class="pbar-tag">+12.0%</span></div><div class="pbar-row"><span class="pbar-label" title="Tracking">Tracking</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">2.15%</span></div><div class="pbar-row"><span class="pbar-label" title="Pan">Pan</span><span class="pbar-track"><span class="pbar-fill" style="width:89.3%"></span></span><span class="pbar-val">1.92%</span></div><div class="pbar-row"><span class="pbar-label" title="Static Locked-off">Static Locked-off</span><span class="pbar-track"><span class="pbar-fill" style="width:85.6%"></span></span><span class="pbar-val">1.84%</span></div><div class="pbar-row"><span class="pbar-label" title="Dolly In">Dolly In</span><span class="pbar-track"><span class="pbar-fill" style="width:85.6%"></span></span><span class="pbar-val">1.84%</span></div><div class="pbar-row"><span class="pbar-label" title="Dolly Out">Dolly Out</span><span class="pbar-track"><span class="pbar-fill" style="width:83.7%"></span></span><span class="pbar-val">1.80%</span></div><div class="pbar-row"><span class="pbar-label" title="Zoom (Digital)">Zoom (Digital)</span><span class="pbar-track"><span class="pbar-fill" style="width:80.9%"></span></span><span class="pbar-val">1.74%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Gender Mix</b><span class="pbar-tag">+0.5%</span></div><div class="pbar-row"><span class="pbar-label" title="Mixed">Mixed</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.85%</span></div><div class="pbar-row"><span class="pbar-label" title="All Female">All Female</span><span class="pbar-track"><span class="pbar-fill" style="width:99.5%"></span></span><span class="pbar-val">1.84%</span></div><div class="pbar-row na"><span class="pbar-label" title="Not Applicable">Not Applicable</span><span class="pbar-track"><span class="pbar-fill" style="width:89.2%"></span></span><span class="pbar-val">1.65%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Age Group(s) Shown</b><span class="pbar-tag">+15.6%</span></div><div class="pbar-row"><span class="pbar-label" title="Gen X">Gen X</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">2.22%</span></div><div class="pbar-row"><span class="pbar-label" title="Cross-generational">Cross-generational</span><span class="pbar-track"><span class="pbar-fill" style="width:86.5%"></span></span><span class="pbar-val">1.92%</span></div><div class="pbar-row"><span class="pbar-label" title="Millennial">Millennial</span><span class="pbar-track"><span class="pbar-fill" style="width:86.0%"></span></span><span class="pbar-val">1.91%</span></div><div class="pbar-row"><span class="pbar-label" title="Gen Z">Gen Z</span><span class="pbar-track"><span class="pbar-fill" style="width:82.4%"></span></span><span class="pbar-val">1.83%</span></div><div class="pbar-row"><span class="pbar-label" title="Boomer">Boomer</span><span class="pbar-track"><span class="pbar-fill" style="width:77.0%"></span></span><span class="pbar-val">1.71%</span></div><div class="pbar-row"><span class="pbar-label" title="Children">Children</span><span class="pbar-track"><span class="pbar-fill" style="width:77.0%"></span></span><span class="pbar-val">1.71%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Narration Style</b><span class="pbar-tag">+14.3% excl. N/A</span></div><div class="pbar-row na"><span class="pbar-label" title="Not Applicable">Not Applicable</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">3.38%</span></div><div class="pbar-row"><span class="pbar-label" title="Storytelling">Storytelling</span><span class="pbar-track"><span class="pbar-fill" style="width:56.8%"></span></span><span class="pbar-val">1.92%</span></div><div class="pbar-row"><span class="pbar-label" title="Conversational">Conversational</span><span class="pbar-track"><span class="pbar-fill" style="width:49.7%"></span></span><span class="pbar-val">1.68%</span></div><div class="pbar-row na"><span class="pbar-label" title="None">None</span><span class="pbar-track"><span class="pbar-fill" style="width:48.5%"></span></span><span class="pbar-val">1.64%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Animation Types Used</b><span class="pbar-tag">+17.1%</span></div><div class="pbar-row"><span class="pbar-label" title="AI-generated Visuals">AI-generated Visuals</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">2.26%</span></div><div class="pbar-row"><span class="pbar-label" title="Motion Graphics Data Viz">Motion Graphics Data Viz</span><span class="pbar-track"><span class="pbar-fill" style="width:85.4%"></span></span><span class="pbar-val">1.93%</span></div><div class="pbar-row"><span class="pbar-label" title="Kinetic Typography">Kinetic Typography</span><span class="pbar-track"><span class="pbar-fill" style="width:74.3%"></span></span><span class="pbar-val">1.68%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Trust Signals Used</b><span class="pbar-tag">+2.2%</span></div><div class="pbar-row"><span class="pbar-label" title="Credentials">Credentials</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">1.86%</span></div><div class="pbar-row"><span class="pbar-label" title="Data Statistics">Data Statistics</span><span class="pbar-track"><span class="pbar-fill" style="width:97.8%"></span></span><span class="pbar-val">1.82%</span></div><div class="pbar-row"><span class="pbar-label" title="Vulnerability Admitted">Vulnerability Admitted</span><span class="pbar-track"><span class="pbar-fill" style="width:96.2%"></span></span><span class="pbar-val">1.79%</span></div><div class="pbar-row"><span class="pbar-label" title="Live Demonstrations">Live Demonstrations</span><span class="pbar-track"><span class="pbar-fill" style="width:90.9%"></span></span><span class="pbar-val">1.69%</span></div></div>
+          <div class="pbar-note"><b>How to read:</b> each bar is the average engagement rate for that option. The highlighted bar is the leader; the tag shows its lead over the runner-up. A lead above <b>20%</b> counts as a significant impact.</div>
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>Almost every chart is flat.</strong> Among the ten actionable parameters the leader is under 18% ahead of the runner-up, and under 4% ahead in five of them. <em>Narration Style</em> only looks lopsided because "Not Applicable" (3.38%) matches the sample's single highest-engagement video; among real narration styles the lead is +14.3%.
+      </div>
+
+      <div class="platform-footer"><span class="dot yt"></span>YouTube Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Content Deepdive &middot; Advanced Analytics &middot; Parameter Winners</div>
+      <h1>0 out of 10 Parameters Have a Significant Impact</h1>
+
+      <div class="story-body single-col">
+
+        <div class="params-note">Dissected sample: <b>20 videos</b> (top performing) &times; 220 parameters analysed. A parameter has a <b>significant impact</b> only when the leader beats the runner-up by more than 20%.</div>
+
+        <div class="param-board">
+          <div class="param-row" style="animation-delay:0.05s">
+            <span class="param-dot"></span>
+            <span class="param-name">Category</span>
+            <span class="param-leader">Product Demo<span class="val">1.89%</span></span>
+            <span class="param-runner">vs Storytelling<span class="val">1.66%</span></span>
+            <span class="param-dev">+13.9%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.10s">
+            <span class="param-dot"></span>
+            <span class="param-name">Content Lifespan</span>
+            <span class="param-leader">Evergreen<span class="val">1.96%</span></span>
+            <span class="param-runner">vs Hybrid<span class="val">1.72%</span></span>
+            <span class="param-dev">+14.0%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.15s">
+            <span class="param-dot"></span>
+            <span class="param-name">Format Archetype</span>
+            <span class="param-leader">Product Demo<span class="val">1.92%</span></span>
+            <span class="param-runner">vs Case Study<span class="val">1.85%</span></span>
+            <span class="param-dev">+3.8%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.20s">
+            <span class="param-dot"></span>
+            <span class="param-name">Primary Hook Type</span>
+            <span class="param-leader">Story Opening<span class="val">1.88%</span></span>
+            <span class="param-runner">vs Visual Surprise<span class="val">1.88%</span></span>
+            <span class="param-dev">+0.0%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.25s">
+            <span class="param-dot"></span>
+            <span class="param-name">Narrative Structure</span>
+            <span class="param-leader">Pure Narrative<span class="val">1.89%</span></span>
+            <span class="param-runner">vs Comparison Versus<span class="val">1.85%</span></span>
+            <span class="param-dev">+2.2%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.30s">
+            <span class="param-dot"></span>
+            <span class="param-name">Movements Used</span>
+            <span class="param-leader">Tracking<span class="val">2.15%</span></span>
+            <span class="param-runner">vs Pan<span class="val">1.92%</span></span>
+            <span class="param-dev">+12.0%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.35s">
+            <span class="param-dot"></span>
+            <span class="param-name">Gender Mix</span>
+            <span class="param-leader">Mixed<span class="val">1.85%</span></span>
+            <span class="param-runner">vs All Female<span class="val">1.84%</span></span>
+            <span class="param-dev">+0.5%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.40s">
+            <span class="param-dot"></span>
+            <span class="param-name">Age Group(s) Shown</span>
+            <span class="param-leader">Gen X<span class="val">2.22%</span></span>
+            <span class="param-runner">vs Cross-generational<span class="val">1.92%</span></span>
+            <span class="param-dev">+15.6%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.45s">
+            <span class="param-dot"></span>
+            <span class="param-name">Animation Types Used</span>
+            <span class="param-leader">AI-generated Visuals<span class="val">2.26%</span></span>
+            <span class="param-runner">vs Motion Graphics Data Viz<span class="val">1.93%</span></span>
+            <span class="param-dev">+17.1%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.50s">
+            <span class="param-dot"></span>
+            <span class="param-name">Trust Signals Used</span>
+            <span class="param-leader">Credentials<span class="val">1.86%</span></span>
+            <span class="param-runner">vs Data Statistics<span class="val">1.82%</span></span>
+            <span class="param-dev">+2.2%</span>
+          </div>
+        </div>
+
+        <div class="formula-title">Recommended Content Formula <span>&mdash; top actionable performer per parameter; highlighted = significant impact (&gt;20% lead)</span></div>
+        <div class="formula-strip">
+          <span class="formula-chip" style="animation-delay:0.60s"><b>Product Demo</b> category</span>
+          <span class="formula-chip" style="animation-delay:0.63s"><b>Evergreen</b> lifespan</span>
+          <span class="formula-chip" style="animation-delay:0.66s"><b>Product Demo</b> format</span>
+          <span class="formula-chip" style="animation-delay:0.69s"><b>Story Opening</b> hook</span>
+          <span class="formula-chip" style="animation-delay:0.72s"><b>Pure Narrative</b> narrative</span>
+          <span class="formula-chip" style="animation-delay:0.75s"><b>Tracking</b> movement</span>
+          <span class="formula-chip" style="animation-delay:0.78s"><b>Mixed</b> gender cast</span>
+          <span class="formula-chip" style="animation-delay:0.81s"><b>Gen X</b> talent</span>
+          <span class="formula-chip" style="animation-delay:0.84s"><b>AI-generated Visuals</b> animation</span>
+          <span class="formula-chip" style="animation-delay:0.87s"><b>Credentials</b> as trust signal</span>
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>No parameter has a significant impact.</strong> The biggest leads are <strong>AI-generated Visuals</strong> (+17.1%), <strong>Gen X</strong> talent (+15.6%), <strong>Evergreen</strong> topics (+14.0%), <strong>Category</strong> (Product Demo, +13.9%) and <strong>Movements</strong> (Tracking, +12.0%) &mdash; all under the 20% bar. Five of the ten races (Format, Hook, Narrative, Gender, Trust) are ties under 4%. The dashboard's stricter 30% rule agrees: 0 of 93 charts clear it.
+      </div>
+
+      <div class="platform-footer"><span class="dot yt"></span>YouTube Data &middot; Lumetrics</div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- INSTAGRAM SLIDES                                              -->
+    <!-- ============================================================ -->
+
+    <section class="slide ig-theme">
+      <div class="ig-topbar"></div>
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Competitive Insight &middot; Instagram &middot; Jewellery &middot; Posts with 10K+ Views &middot; 1 Jul &ndash; 30 Sep 2026</div>
+      <h1>On Instagram, Tanishq Trails Indriya and Kalyan on Engagement per Post</h1>
+
+      <div class="story-body">
+
+        <div class="stat-col">
+          <div class="hero-label">Avg. engagement per post &middot; posts with 10K+ views</div>
+          <div class="hero-number" data-target="6331" data-decimals="0">0</div>
+          <div class="hero-delta">#4 of 5 &middot; 4.4&times; behind Indriya</div>
+
+          <div class="rank-list">
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/indriya.jpg" alt="Indriya">
+              <span class="rank-name">Indriya</span>
+              <span class="rank-videos">42 posts</span>
+              <span class="rank-value">27,699.19</span>
+            </div>
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/kalyan.jpg" alt="Kalyan Jewellers">
+              <span class="rank-name">Kalyan Jewellers</span>
+              <span class="rank-videos">5 posts</span>
+              <span class="rank-value">24,978.60</span>
+            </div>
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/josalukkas.jpg" alt="Jos Alukkas">
+              <span class="rank-name">Jos Alukkas</span>
+              <span class="rank-videos">10 posts</span>
+              <span class="rank-value">7,164.10</span>
+            </div>
+            <div class="rank-row hero-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/tanishq.jpg" alt="Tanishq">
+              <span class="rank-name">Tanishq</span>
+              <span class="rank-videos">25 posts</span>
+              <span class="rank-value">6,331.04</span>
+            </div>
+            <div class="rank-row">
+              <img class="rank-logo" src="assets/brand-logos-tanishq/malabar.jpg" alt="Malabar Gold &amp; Diamonds">
+              <span class="rank-name">Malabar Gold &amp; Diamonds</span>
+              <span class="rank-videos">40 posts</span>
+              <span class="rank-value">2,698.20</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-col">
+          <div class="chart-heading">Reach vs. Resonance <span>— posts with 10K&ndash;1M+ views, avg. engagement per post, by brand</span></div>
+          <svg class="scatter" viewBox="0 0 640 364" preserveAspectRatio="xMidYMid meet">
+            <!-- gridlines -->
+            <line class="gridline" x1="60" y1="160" x2="620" y2="160"></line>
+            <text class="tick" x="52" y="164" text-anchor="end">15,000</text>
+            <line class="gridline" x1="60" y1="20" x2="620" y2="20"></line>
+            <text class="tick" x="52" y="24" text-anchor="end">30,000</text>
+
+            <!-- axes -->
+            <line class="axis-line animate" pathLength="1" x1="60" y1="20" x2="60" y2="300"></line>
+            <line class="axis-line animate" pathLength="1" x1="60" y1="300" x2="620" y2="300"></line>
+
+            <!-- x ticks -->
+            <text class="tick" x="60" y="330" text-anchor="middle">0</text>
+            <text class="tick" x="177" y="330" text-anchor="middle">10</text>
+            <text class="tick" x="293" y="330" text-anchor="middle">20</text>
+            <text class="tick" x="410" y="330" text-anchor="middle">30</text>
+            <text class="tick" x="527" y="330" text-anchor="middle">40</text>
+
+            <text class="axis-title" x="340" y="356" text-anchor="middle">Posts with 10K+ views (reach) &#8594;</text>
+            <text class="axis-title" x="-160" y="16" text-anchor="middle" transform="rotate(-90)">Avg. engagement per post &#8594;</text>
+
+            <!-- data points: domain x:0-48 posts, y:0-30,000 engagement -->
+            <!-- Kalyan Jewellers (5, 24,978.60) -->
+            <circle class="dot-ring competitor" cx="118" cy="67" r="16" style="animation-delay:0.70s"></circle>
+            <image class="logo-mark" x="105" y="54" width="26" height="26" href="assets/brand-logos-tanishq/kalyan.jpg" style="animation-delay:0.70s"></image>
+            <!-- Jos Alukkas (10, 7,164.10) -->
+            <circle class="dot-ring competitor" cx="177" cy="233" r="16" style="animation-delay:0.75s"></circle>
+            <image class="logo-mark" x="164" y="220" width="26" height="26" href="assets/brand-logos-tanishq/josalukkas.jpg" style="animation-delay:0.75s"></image>
+            <!-- Malabar Gold & Diamonds (40, 2,698.20) -->
+            <circle class="dot-ring competitor" cx="527" cy="275" r="16" style="animation-delay:0.80s"></circle>
+            <image class="logo-mark" x="514" y="262" width="26" height="26" href="assets/brand-logos-tanishq/malabar.jpg" style="animation-delay:0.80s"></image>
+            <!-- Indriya (42, 27,699.19) -->
+            <circle class="dot-ring competitor" cx="550" cy="41" r="16" style="animation-delay:0.85s"></circle>
+            <image class="logo-mark" x="537" y="28" width="26" height="26" href="assets/brand-logos-tanishq/indriya.jpg" style="animation-delay:0.85s"></image>
+            <!-- Tanishq — the hero -->
+            <circle class="dot-ring hero" cx="352" cy="241" r="22" style="animation-delay:0.6s"></circle>
+            <image class="logo-mark" x="333" y="222" width="38" height="38" href="assets/brand-logos-tanishq/tanishq.jpg" style="animation-delay:0.6s"></image>
+            <text class="dot-value" x="352" y="285" text-anchor="middle" style="animation-delay:0.95s">6,331</text>
+          </svg>
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>Indriya (27,699)</strong> and <strong>Kalyan (24,979)</strong> earn about 4&times; more engagement per post than <strong>Tanishq (6,331)</strong> this quarter &mdash; Kalyan from just 5 posts past 10K views. Tanishq has more 10K+ posts (25) than Kalyan (5) or Jos Alukkas (10), but only <strong>Malabar (2,698 across 40 posts)</strong> earns less per post. Averages combine the 10K&ndash;100K, 100K&ndash;1M and 1M+ tiers.
+      </div>
+
+      <div class="platform-footer"><span class="dot ig"></span>Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide ig-theme">
+      <div class="ig-topbar"></div>
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Brand Health &middot; Instagram &middot; Share of Voice &amp; Mind &middot; 1 Jul &ndash; 30 Sep 2026</div>
+      <h1>Instagram Share of Voice &amp; Mind: Lifetime vs. Current Period</h1>
+
+      <div class="story-body single-col">
+
+        <div class="brand-legend">
+          <span class="item"><span class="swatch" style="background:var(--c-tanishq-ig)"></span><img src="assets/brand-logos-tanishq/tanishq.jpg" alt="">Tanishq</span>
+          <span class="item"><span class="swatch" style="background:var(--c-kalyan)"></span><img src="assets/brand-logos-tanishq/kalyan.jpg" alt="">Kalyan Jewellers</span>
+          <span class="item"><span class="swatch" style="background:var(--c-jos)"></span><img src="assets/brand-logos-tanishq/josalukkas.jpg" alt="">Jos Alukkas</span>
+          <span class="item"><span class="swatch" style="background:var(--c-malabar)"></span><img src="assets/brand-logos-tanishq/malabar.jpg" alt="">Malabar Gold &amp; Diamonds</span>
+          <span class="item"><span class="swatch" style="background:var(--c-indriya)"></span><img src="assets/brand-logos-tanishq/indriya.jpg" alt="">Indriya</span>
+        </div>
+
+        <div class="pie-grid">
+
+          <!-- SOV Lifetime -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Voice <span>&middot; Lifetime</span></div>
+            <div class="donut-wrap" style="animation-delay:0.15s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq-ig)" stroke-width="20" stroke-dasharray="104.50 241.07" stroke-dashoffset="0" style="animation-delay:0.30s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="3.18 342.40" stroke-dashoffset="-104.50" style="animation-delay:0.35s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="5.81 339.77" stroke-dashoffset="-107.68" style="animation-delay:0.40s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="7.98 337.59" stroke-dashoffset="-113.49" style="animation-delay:0.45s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="224.14 121.44" stroke-dashoffset="-121.47" style="animation-delay:0.50s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Indriya</div>
+                <div class="leader-pct">64.86%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOV Current -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Voice <span>&middot; 1 Jul&ndash;30 Sep 2026</span></div>
+            <div class="donut-wrap" style="animation-delay:0.3s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq-ig)" stroke-width="20" stroke-dasharray="114.39 231.19" stroke-dashoffset="0" style="animation-delay:0.45s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="1.97 343.61" stroke-dashoffset="-114.39" style="animation-delay:0.50s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="6.19 339.39" stroke-dashoffset="-116.36" style="animation-delay:0.55s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="14.51 331.06" stroke-dashoffset="-122.54" style="animation-delay:0.60s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="208.49 137.09" stroke-dashoffset="-137.06" style="animation-delay:0.65s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Indriya</div>
+                <div class="leader-pct">60.33%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pie-divider"></div>
+
+          <!-- SOM Lifetime -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Mind <span>&middot; Lifetime</span></div>
+            <div class="donut-wrap" style="animation-delay:0.45s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq-ig)" stroke-width="20" stroke-dasharray="72.81 272.76" stroke-dashoffset="0" style="animation-delay:0.60s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="58.40 287.17" stroke-dashoffset="-72.81" style="animation-delay:0.65s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="6.98 338.59" stroke-dashoffset="-131.21" style="animation-delay:0.70s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="7.26 338.32" stroke-dashoffset="-138.20" style="animation-delay:0.75s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="200.09 145.49" stroke-dashoffset="-145.45" style="animation-delay:0.80s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Indriya</div>
+                <div class="leader-pct">57.90%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOM Current -->
+          <div class="pie-cell">
+            <div class="pie-title">Share of Mind <span>&middot; 1 Jul&ndash;30 Sep 2026</span></div>
+            <div class="donut-wrap" style="animation-delay:0.6s">
+              <svg viewBox="0 0 140 140">
+                <g transform="rotate(-90 70 70)">
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-tanishq-ig)" stroke-width="20" stroke-dasharray="108.10 237.48" stroke-dashoffset="0" style="animation-delay:0.75s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-kalyan)" stroke-width="20" stroke-dasharray="58.54 287.03" stroke-dashoffset="-108.10" style="animation-delay:0.80s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-jos)" stroke-width="20" stroke-dasharray="8.81 336.76" stroke-dashoffset="-166.64" style="animation-delay:0.85s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-malabar)" stroke-width="20" stroke-dasharray="15.10 330.47" stroke-dashoffset="-175.45" style="animation-delay:0.90s"></circle>
+                  <circle class="donut-seg" cx="70" cy="70" r="55" fill="none" stroke="var(--c-indriya)" stroke-width="20" stroke-dasharray="155.06 190.52" stroke-dashoffset="-190.55" style="animation-delay:0.95s"></circle>
+                </g>
+              </svg>
+              <div class="pie-center">
+                <div class="leader-name">Indriya</div>
+                <div class="leader-pct">44.87%</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>Indriya dominates both Voice (64.86% &rarr; 60.33%) and Mind (57.90% &rarr; 44.87%) — but its lead is eroding.</strong> Tanishq is the one gaining: Mind Share up from 21.07% to <strong>31.28%</strong> and Voice from 30.24% to <strong>33.10%</strong> this quarter. Kalyan keeps a steady ~17% of Mind from under 1% of Voice.
+      </div>
+
+      <div class="platform-footer"><span class="dot ig"></span>Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide ig-theme">
+      <div class="ig-topbar"></div>
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Audience Sentiment &middot; Instagram &middot; Marketing Funnel &middot; Comment Analysis</div>
+      <h1>Instagram Comments Skew Positive — and Full of Price Requests</h1>
+
+      <div class="story-body">
+
+        <div class="funnel-grid-col">
+          <div class="funnel-grid">
+            <div></div>
+            <div class="col-head">Negative</div>
+            <div class="col-head">Neutral</div>
+            <div class="col-head">Positive</div>
+
+            <div class="row-label">Purchase</div>
+            <button class="grid-cell" data-source="ig" data-key="purchase-negative" style="background:rgba(224,104,92,0.15);animation-delay:0.10s">0<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-source="ig" data-key="purchase-neutral" style="background:rgba(122,149,196,0.16);animation-delay:0.15s">9<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-source="ig" data-key="purchase-positive" style="background:rgba(225,48,108,0.15);animation-delay:0.20s">1<span class="cell-hint">comments</span></button>
+
+            <div class="row-label">Consideration</div>
+            <button class="grid-cell" data-source="ig" data-key="consideration-negative" style="background:rgba(224,104,92,0.25);animation-delay:0.25s">14<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-source="ig" data-key="consideration-neutral" style="background:rgba(122,149,196,0.75);color:#fff;animation-delay:0.30s">423<span class="cell-hint" style="color:rgba(255,255,255,0.85)">comments</span></button>
+            <button class="grid-cell" data-source="ig" data-key="consideration-positive" style="background:rgba(225,48,108,0.18);animation-delay:0.35s">10<span class="cell-hint">comments</span></button>
+
+            <div class="row-label">Awareness</div>
+            <button class="grid-cell" data-source="ig" data-key="awareness-negative" style="background:rgba(224,104,92,0.75);color:#fff;animation-delay:0.40s">88<span class="cell-hint" style="color:rgba(255,255,255,0.85)">comments</span></button>
+            <button class="grid-cell" data-source="ig" data-key="awareness-neutral" style="background:rgba(122,149,196,0.20);animation-delay:0.45s">38<span class="cell-hint">comments</span></button>
+            <button class="grid-cell" data-source="ig" data-key="awareness-positive" style="background:rgba(225,48,108,0.75);color:#fff;animation-delay:0.50s">232<span class="cell-hint" style="color:rgba(255,255,255,0.85)">comments</span></button>
+          </div>
+        </div>
+
+        <div class="comment-col">
+          <div class="chart-heading">Real Comments <span>— click a cell to load 5 examples</span></div>
+          <div class="comment-panel" id="comment-panel-ig"></div>
+        </div>
+
+      </div>
+
+      <div class="platform-footer"><span class="dot ig"></span>Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide ig-theme">
+      <div class="ig-topbar"></div>
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Brand Analysis &middot; Instagram &middot; My Posts &middot; Quality &amp; Reach Efficiency</div>
+      <h1>Healthy Engagement and Steady Quality — With a Small Leak at the Bottom</h1>
+
+      <div class="channel-slide-body">
+
+        <div class="health-row" style="animation-delay:0.1s">
+          <div class="health-score-block">
+            <div class="health-score-value"><span class="hero-number" data-target="76" data-decimals="0">0</span><span class="of100">/100</span></div>
+            <div class="health-score-label">Avg. Quality Score &middot; 28 posts published 1 Jul&ndash;30 Sep 2026</div>
+          </div>
+          <div class="health-bar-wrap">
+            <div class="health-bar-title">Post Quality Score Distribution</div>
+            <div class="health-bar">
+              <div class="seg seg-good" style="width:0%;animation-delay:0.3s"></div>
+              <div class="seg seg-average" style="width:100%;animation-delay:0.35s">28</div>
+              <div class="seg seg-poor" style="width:0%;animation-delay:0.4s"></div>
+              <div class="seg seg-critical" style="width:0%;animation-delay:0.45s"></div>
+            </div>
+            <div class="health-legend">
+              <span><span class="dot" style="background:var(--good)"></span>Good (80&ndash;100): <b>0</b></span>
+              <span><span class="dot" style="background:var(--average)"></span>Average (55&ndash;79): <b>28</b></span>
+              <span><span class="dot" style="background:var(--poor)"></span>Poor (30&ndash;54): <b>0</b></span>
+              <span><span class="dot" style="background:var(--critical)"></span>Critical (0&ndash;29): <b>0</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="waste-row">
+
+          <div class="waste-col" style="animation-delay:0.2s">
+            <div class="waste-title">Where Reach Doesn't Convert</div>
+            <div class="waste-subtitle">1 Jul &ndash; 30 Sep 2026 &middot; Cost-Benefit Analysis</div>
+            <div class="funnel-list">
+              <div class="funnel-row"><span>Posts created</span><b>28</b></div>
+              <div class="funnel-row"><span>Crossed 5,000 views</span><b>25</b></div>
+              <div class="funnel-row"><span>Stuck under 5,000 views</span><b>3</b></div>
+              <div class="funnel-row"><span>Spend on those 3 (&#8377;8,000/post)</span><b>&#8377;24,000</b></div>
+              <div class="funnel-row"><span>Views earned by those 3</span><b>12,520</b></div>
+            </div>
+            <div class="warn-hero-wrap">
+              <div class="warn-hero hero-number" data-target="1.92" data-decimals="2" data-prefix="&#8377;" style="color:var(--poor)">0</div>
+              <div class="warn-hero-label">cost per view on underperforming posts</div>
+            </div>
+            <div class="warn-callout" style="border-left-color:var(--poor);background:#fdf6ec">
+              <strong style="color:var(--poor)">&#8377;24,000 spent, only 12,520 views back</strong> on the 3 posts stuck under 5,000 views — a far smaller leak than YouTube's &#8377;1,60,000, since 25 of 28 Instagram posts clear that bar.
+            </div>
+          </div>
+
+          <div class="waste-col" style="animation-delay:0.35s">
+            <div class="waste-title">Engagement Rate Is the Bright Spot</div>
+            <div class="waste-subtitle">1 Jul &ndash; 30 Sep 2026 &middot; all 28 posts published</div>
+            <div class="warn-hero-wrap">
+              <div class="warn-hero hero-number" data-target="0" data-decimals="0" data-suffix="/28" style="color:var(--good)">0</div>
+              <div class="warn-hero-label">posts with engagement rate under 0.5%</div>
+            </div>
+            <div class="warn-callout">
+              <strong>Zero posts fell under 0.5% engagement</strong> (lowest: 0.61%) — the opposite of YouTube's period, where every video did. Quality is consistent too: all 28 posts score "Average" (73&ndash;79) for on-platform optimization, but <b>none reaches "Good" (80+)</b> — a ceiling worth breaking with sharper captions, hashtags and CTAs.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="platform-footer"><span class="dot ig"></span>Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide ig-theme">
+      <div class="ig-topbar"></div>
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Content Deepdive &middot; Instagram &middot; Engagement Rate by Option</div>
+      <h1>Engagement by Option — All 11 Instagram Parameters</h1>
+
+      <div class="story-body single-col">
+
+        <div class="params-note">Dissected sample: <b>20 posts</b>. Average engagement rate ((likes + comments) / views) for every option of the 11 defined parameters.</div>
+
+        <div class="pbar-grid">
+          <div class="pbar-card"><div class="pbar-title"><b>Category</b><span class="pbar-tag sig">+387.6%</span></div><div class="pbar-row"><span class="pbar-label" title="Entertainment">Entertainment</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">17.75%</span></div><div class="pbar-row"><span class="pbar-label" title="Product Demo">Product Demo</span><span class="pbar-track"><span class="pbar-fill" style="width:20.5%"></span></span><span class="pbar-val">3.64%</span></div><div class="pbar-row"><span class="pbar-label" title="Storytelling">Storytelling</span><span class="pbar-track"><span class="pbar-fill" style="width:18.9%"></span></span><span class="pbar-val">3.35%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Content Lifespan</b><span class="pbar-tag sig">+79.2%</span></div><div class="pbar-row"><span class="pbar-label" title="Hybrid">Hybrid</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">6.47%</span></div><div class="pbar-row"><span class="pbar-label" title="Evergreen">Evergreen</span><span class="pbar-track"><span class="pbar-fill" style="width:55.8%"></span></span><span class="pbar-val">3.61%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Format Archetype</b><span class="pbar-tag">+6.8%</span></div><div class="pbar-row"><span class="pbar-label" title="Unboxing">Unboxing</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">4.72%</span></div><div class="pbar-row"><span class="pbar-label" title="Product Demo">Product Demo</span><span class="pbar-track"><span class="pbar-fill" style="width:93.6%"></span></span><span class="pbar-val">4.42%</span></div><div class="pbar-row"><span class="pbar-label" title="Case Study">Case Study</span><span class="pbar-track"><span class="pbar-fill" style="width:76.9%"></span></span><span class="pbar-val">3.63%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Primary Hook Type</b><span class="pbar-tag sig">+38.1%</span></div><div class="pbar-row"><span class="pbar-label" title="Curiosity Gap">Curiosity Gap</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">7.32%</span></div><div class="pbar-row"><span class="pbar-label" title="Visual Surprise">Visual Surprise</span><span class="pbar-track"><span class="pbar-fill" style="width:72.4%"></span></span><span class="pbar-val">5.30%</span></div><div class="pbar-row"><span class="pbar-label" title="Story Opening">Story Opening</span><span class="pbar-track"><span class="pbar-fill" style="width:48.8%"></span></span><span class="pbar-val">3.57%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Narrative Structure</b><span class="pbar-tag sig">+47.6%</span></div><div class="pbar-row"><span class="pbar-label" title="Pure Narrative">Pure Narrative</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">5.30%</span></div><div class="pbar-row"><span class="pbar-label" title="Problem-Solution">Problem-Solution</span><span class="pbar-track"><span class="pbar-fill" style="width:67.7%"></span></span><span class="pbar-val">3.59%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Movements Used</b><span class="pbar-tag sig">+257.8%</span></div><div class="pbar-row"><span class="pbar-label" title="Aerial/Drone">Aerial/Drone</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">25.55%</span></div><div class="pbar-row"><span class="pbar-label" title="Whip Pan">Whip Pan</span><span class="pbar-track"><span class="pbar-fill" style="width:27.9%"></span></span><span class="pbar-val">7.14%</span></div><div class="pbar-row"><span class="pbar-label" title="Zoom (Digital)">Zoom (Digital)</span><span class="pbar-track"><span class="pbar-fill" style="width:21.1%"></span></span><span class="pbar-val">5.39%</span></div><div class="pbar-row"><span class="pbar-label" title="Tracking">Tracking</span><span class="pbar-track"><span class="pbar-fill" style="width:19.5%"></span></span><span class="pbar-val">4.97%</span></div><div class="pbar-row"><span class="pbar-label" title="Dolly In">Dolly In</span><span class="pbar-track"><span class="pbar-fill" style="width:14.3%"></span></span><span class="pbar-val">3.65%</span></div><div class="pbar-row"><span class="pbar-label" title="Static Locked-off">Static Locked-off</span><span class="pbar-track"><span class="pbar-fill" style="width:14.2%"></span></span><span class="pbar-val">3.62%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Gender Mix</b><span class="pbar-tag sig">+31.1%</span></div><div class="pbar-row"><span class="pbar-label" title="All Female">All Female</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">6.19%</span></div><div class="pbar-row"><span class="pbar-label" title="Female">Female</span><span class="pbar-track"><span class="pbar-fill" style="width:76.3%"></span></span><span class="pbar-val">4.72%</span></div><div class="pbar-row na"><span class="pbar-label" title="Not Applicable">Not Applicable</span><span class="pbar-track"><span class="pbar-fill" style="width:75.8%"></span></span><span class="pbar-val">4.69%</span></div><div class="pbar-row"><span class="pbar-label" title="Mixed">Mixed</span><span class="pbar-track"><span class="pbar-fill" style="width:58.5%"></span></span><span class="pbar-val">3.62%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Age Group(s) Shown</b><span class="pbar-tag sig">+71.0%</span></div><div class="pbar-row"><span class="pbar-label" title="Gen Z">Gen Z</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">6.19%</span></div><div class="pbar-row"><span class="pbar-label" title="Millennial">Millennial</span><span class="pbar-track"><span class="pbar-fill" style="width:58.5%"></span></span><span class="pbar-val">3.62%</span></div><div class="pbar-row"><span class="pbar-label" title="Gen X">Gen X</span><span class="pbar-track"><span class="pbar-fill" style="width:58.0%"></span></span><span class="pbar-val">3.59%</span></div><div class="pbar-row"><span class="pbar-label" title="Children">Children</span><span class="pbar-track"><span class="pbar-fill" style="width:44.9%"></span></span><span class="pbar-val">2.78%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Narration Style</b><span class="pbar-tag sig">+25.6%</span></div><div class="pbar-row na"><span class="pbar-label" title="Not Applicable">Not Applicable</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">6.77%</span></div><div class="pbar-row na"><span class="pbar-label" title="None">None</span><span class="pbar-track"><span class="pbar-fill" style="width:79.6%"></span></span><span class="pbar-val">5.39%</span></div><div class="pbar-row"><span class="pbar-label" title="Storytelling">Storytelling</span><span class="pbar-track"><span class="pbar-fill" style="width:78.9%"></span></span><span class="pbar-val">5.34%</span></div><div class="pbar-row"><span class="pbar-label" title="Conversational">Conversational</span><span class="pbar-track"><span class="pbar-fill" style="width:53.0%"></span></span><span class="pbar-val">3.59%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Animation Types Used</b><span class="pbar-tag">single option</span></div><div class="pbar-row"><span class="pbar-label" title="Motion Graphics Data Viz">Motion Graphics Data Viz</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">3.23%</span></div></div>
+          <div class="pbar-card"><div class="pbar-title"><b>Trust Signals Used</b><span class="pbar-tag">+1.7%</span></div><div class="pbar-row"><span class="pbar-label" title="Credentials">Credentials</span><span class="pbar-track"><span class="pbar-fill lead" style="width:100.0%"></span></span><span class="pbar-val">3.63%</span></div><div class="pbar-row"><span class="pbar-label" title="Data Statistics">Data Statistics</span><span class="pbar-track"><span class="pbar-fill" style="width:98.3%"></span></span><span class="pbar-val">3.57%</span></div><div class="pbar-row"><span class="pbar-label" title="Live Demonstrations">Live Demonstrations</span><span class="pbar-track"><span class="pbar-fill" style="width:98.3%"></span></span><span class="pbar-val">3.57%</span></div></div>
+          <div class="pbar-note"><b>How to read:</b> each bar is the average engagement rate for that option. The highlighted bar is the leader; the tag shows its lead over the runner-up. A lead above <b>20%</b> counts as a significant impact.</div>
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>Instagram charts are far more lopsided.</strong> Eight of 11 leaders are more than 20% ahead &mdash; <strong>Movements</strong> (Aerial/Drone 25.55% vs 7.14%) and <strong>Category</strong> (Entertainment 17.75% vs 3.64%) most of all &mdash; but each option rests on only a handful of posts, so treat them as hypotheses to test.
+      </div>
+
+      <div class="platform-footer"><span class="dot ig"></span>Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide ig-theme">
+      <div class="ig-topbar"></div>
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Content Deepdive &middot; Instagram &middot; Video Dissection Framework</div>
+      <h1>8 of 11 Instagram Parameters Have Significant Impact</h1>
+
+      <div class="story-body single-col">
+
+        <div class="params-note">Dissected sample: <b>20 posts</b> &times; the same Video Dissection Framework, scored by engagement rate ((likes + comments) / views). A parameter has a <b>significant impact</b> only when the leader beats the runner-up by more than 20%. Row marked <b>*</b> had "Not Applicable" (no narration) as the literal top performer &mdash; the formula strip substitutes the best actionable alternative.</div>
+
+        <div class="param-board">
+          <div class="param-row winner" style="animation-delay:0.05s">
+            <span class="param-dot"></span>
+            <span class="param-name">Category</span>
+            <span class="param-leader">Entertainment<span class="val">17.75%</span></span>
+            <span class="param-runner">vs Product Demo<span class="val">3.64%</span></span>
+            <span class="param-dev">+387.6%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.10s">
+            <span class="param-dot"></span>
+            <span class="param-name">Content Lifespan</span>
+            <span class="param-leader">Hybrid<span class="val">6.47%</span></span>
+            <span class="param-runner">vs Evergreen<span class="val">3.61%</span></span>
+            <span class="param-dev">+79.2%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.15s">
+            <span class="param-dot"></span>
+            <span class="param-name">Format Archetype</span>
+            <span class="param-leader">Unboxing<span class="val">4.72%</span></span>
+            <span class="param-runner">vs Product Demo<span class="val">4.42%</span></span>
+            <span class="param-dev">+6.8%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.20s">
+            <span class="param-dot"></span>
+            <span class="param-name">Primary Hook Type</span>
+            <span class="param-leader">Curiosity Gap<span class="val">7.32%</span></span>
+            <span class="param-runner">vs Visual Surprise<span class="val">5.30%</span></span>
+            <span class="param-dev">+38.1%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.25s">
+            <span class="param-dot"></span>
+            <span class="param-name">Narrative Structure</span>
+            <span class="param-leader">Pure Narrative<span class="val">5.30%</span></span>
+            <span class="param-runner">vs Problem-Solution<span class="val">3.59%</span></span>
+            <span class="param-dev">+47.6%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.30s">
+            <span class="param-dot"></span>
+            <span class="param-name">Movements Used</span>
+            <span class="param-leader">Aerial/Drone<span class="val">25.55%</span></span>
+            <span class="param-runner">vs Whip Pan<span class="val">7.14%</span></span>
+            <span class="param-dev">+257.8%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.35s">
+            <span class="param-dot"></span>
+            <span class="param-name">Gender Mix</span>
+            <span class="param-leader">All Female<span class="val">6.19%</span></span>
+            <span class="param-runner">vs Female<span class="val">4.72%</span></span>
+            <span class="param-dev">+31.1%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.40s">
+            <span class="param-dot"></span>
+            <span class="param-name">Age Group(s) Shown</span>
+            <span class="param-leader">Gen Z<span class="val">6.19%</span></span>
+            <span class="param-runner">vs Millennial<span class="val">3.62%</span></span>
+            <span class="param-dev">+71.0%</span>
+          </div>
+          <div class="param-row winner" style="animation-delay:0.45s">
+            <span class="param-dot"></span>
+            <span class="param-name">Narration Style *</span>
+            <span class="param-leader">Not Applicable<span class="val">6.77%</span></span>
+            <span class="param-runner">vs None<span class="val">5.39%</span></span>
+            <span class="param-dev">+25.6%</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.50s">
+            <span class="param-dot"></span>
+            <span class="param-name">Animation Types Used</span>
+            <span class="param-leader">Motion Graphics Data Viz<span class="val">3.23%</span></span>
+            <span class="param-runner">only option — no contest<span class="val">&nbsp;</span></span>
+            <span class="param-dev">n/a</span>
+          </div>
+          <div class="param-row" style="animation-delay:0.55s">
+            <span class="param-dot"></span>
+            <span class="param-name">Trust Signals Used</span>
+            <span class="param-leader">Credentials<span class="val">3.63%</span></span>
+            <span class="param-runner">vs Data Statistics<span class="val">3.57%</span></span>
+            <span class="param-dev">+1.7%</span>
+          </div>
+        </div>
+
+        <div class="formula-title">Recommended Content Formula <span>&mdash; top actionable performer per parameter; highlighted = significant impact (&gt;20% lead)</span></div>
+        <div class="formula-strip">
+          <span class="formula-chip winner" style="animation-delay:0.60s"><b>Entertainment</b> category</span>
+          <span class="formula-chip winner" style="animation-delay:0.62s"><b>Hybrid</b> lifespan</span>
+          <span class="formula-chip" style="animation-delay:0.64s"><b>Unboxing</b> format</span>
+          <span class="formula-chip winner" style="animation-delay:0.66s"><b>Curiosity Gap</b> hook</span>
+          <span class="formula-chip winner" style="animation-delay:0.68s"><b>Pure Narrative</b> narrative</span>
+          <span class="formula-chip winner" style="animation-delay:0.70s"><b>Aerial/Drone</b> movement</span>
+          <span class="formula-chip winner" style="animation-delay:0.72s"><b>All Female</b> gender cast</span>
+          <span class="formula-chip winner" style="animation-delay:0.74s"><b>Gen Z</b> talent shown</span>
+          <span class="formula-chip winner" style="animation-delay:0.76s"><b>Storytelling</b> narration*</span>
+          <span class="formula-chip" style="animation-delay:0.78s"><b>Motion Graphics Data Viz</b> animation</span>
+          <span class="formula-chip" style="animation-delay:0.80s"><b>Credentials</b> trust signal</span>
+        </div>
+
+      </div>
+
+      <div class="takeaway-bar">
+        <strong>8 of 11 parameters clear the 20% bar</strong> on this 20-post sample — led by <strong>Category</strong> (Entertainment, +387.6%), <strong>Movements</strong> (Aerial/Drone, +257.8%) and <strong>Content Lifespan</strong> (Hybrid, +79.2%). <strong>Format Archetype</strong> (+6.8%) and <strong>Trust Signals</strong> (+1.7%) are close races, and Animation Types had a single option. Per-option samples are small (often 3&ndash;6 posts), so treat these as strong hypotheses to test, not settled rules.
+      </div>
+
+      <div class="platform-footer"><span class="dot ig"></span>Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+    <section class="slide">
+      <img class="logo" src="assets/lumetrics-logo.svg" alt="Lumetrics logo">
+      <div class="kicker">Executive Summary &middot; Tanishq Video Strategy</div>
+      <h1>The Verdict: Huge Reach, Thin Resonance</h1>
+
+      <div class="verdict-row">
+
+        <div class="verdict-card strength" style="animation-delay:0.1s">
+          <div class="verdict-icon">&#9733;</div>
+          <div class="verdict-title">Strength</div>
+          <div class="verdict-subtitle">Reach, consistency, and an audience that loves the music</div>
+          <ul class="verdict-list">
+            <li>YouTube: videos with 10K+ views earn <b>1,423</b> avg. engagement &mdash; #2 of 5, just behind Malabar (<b>1,578</b>) and <b>29&times;</b> Kalyan; Voice Share <b>42.4%</b> this quarter (<b>39.5%</b> lifetime); only <b>15.6%</b> of comments are negative</li>
+            <li>YouTube: the Festival of Diamonds jingle is the star &mdash; viewers keep asking for the <b>"full song"</b></li>
+            <li>Instagram: all <b>28</b> posts score "Average" quality (73&ndash;79), <b>0</b> fall under 0.5% engagement, and Mind Share climbed <b>21.1% &rarr; 31.3%</b>; <b>44%</b> of comments are positive</li>
+          </ul>
+        </div>
+
+        <div class="verdict-card risk" style="animation-delay:0.25s">
+          <div class="verdict-icon">!</div>
+          <div class="verdict-title">Risk</div>
+          <div class="verdict-subtitle">YouTube leaks budget; buying intent goes unanswered</div>
+          <ul class="verdict-list">
+            <li>YouTube Channel Health Score: <b>45/100</b> &mdash; <b>0</b> of 187 videos rated "Good"; <b>&#8377;1,60,000</b> spent on 20 videos stuck under 10,000 views (<b>&#8377;1.58</b>/view); <b>39 of 39</b> Jul&ndash;Sep videos fell under 0.5% engagement</li>
+            <li>YouTube Mind Share fell <b>35.5% &rarr; 24.5%</b> while Indriya surged to <b>62.1%</b>; on Instagram, 10K+ posts average just <b>6,331</b> engagement vs. Indriya's <b>27,699</b> and Kalyan's <b>24,979</b></li>
+            <li>Instagram: <b>423</b> mid-funnel comments are mostly "price please" / product-code requests, and the Rivaah ad made many viewers ask <b>"is it a real wedding?"</b></li>
+          </ul>
+        </div>
+
+        <div class="verdict-card opportunity" style="animation-delay:0.4s">
+          <div class="verdict-icon">&#8594;</div>
+          <div class="verdict-title">Opportunity</div>
+          <div class="verdict-subtitle">Convert the demand already in the comments</div>
+          <ul class="verdict-list">
+            <li>Instagram: <b>8 of 11</b> parameters show a significant impact (&gt;20% lead) &mdash; <b>Entertainment</b> category, <b>Aerial/Drone</b> shots, <b>Hybrid</b> lifespan, <b>Curiosity Gap</b> hooks, <b>Gen Z</b> talent (+38&ndash;388% lift)</li>
+            <li>YouTube: <b>0 of 10</b> parameters show a significant impact yet &mdash; best bets are <b>AI-generated visuals</b> (+17%), <b>Gen X</b> talent (+16%) and <b>Evergreen</b> topics (+14%)</li>
+            <li>Answer price and product-code requests in-thread and tag products in every post &mdash; turn Instagram interest into store visits</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="verdict-bottom-line" style="animation-delay:0.6s">
+        Tanishq doesn't have an audience problem on either platform — it has a <strong>conversion and consistency</strong> problem. Reach is enormous, but YouTube's SEO and budget leaks, thin on-video engagement, and Instagram's unanswered buying signals keep that attention from compounding. Fix the basics, answer the demand, and test the Instagram formula to scale what's already working.
+        <span class="sub">Lumetrics Video Intelligence &middot; Tanishq Brand Health Briefing</span>
+      </div>
+
+      <div class="platform-footer"><span class="dot both"></span>YouTube Data &middot; Instagram Data &middot; Lumetrics</div>
+
+    </section>
+
+  </div>
+
+  <script>
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!isFs) {
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+
+    function updateFsUI() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      document.body.classList.toggle('fs-mode', isFs);
+      document.getElementById('fs-icon-expand').style.display = isFs ? 'none' : 'block';
+      document.getElementById('fs-icon-compress').style.display = isFs ? 'block' : 'none';
+    }
+
+    document.addEventListener('fullscreenchange', updateFsUI);
+    document.addEventListener('webkitfullscreenchange', updateFsUI);
+
+    // Arrow-key slide navigation, active only in presentation/fullscreen mode
+    document.addEventListener('keydown', function (e) {
+      if (!document.body.classList.contains('fs-mode')) return;
+      var delta;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') delta = 1;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') delta = -1;
+      else return;
+
+      var deck = document.querySelector('.deck');
+      var slides = Array.from(deck.querySelectorAll('.slide'));
+      if (!slides.length) return;
+      e.preventDefault();
+
+      // In fs-mode the .deck element scrolls (not the window), so position
+      // has to be read from its own scrollTop, not window.scrollY.
+      var mid = deck.scrollTop + deck.clientHeight / 2;
+      var current = 0;
+      slides.forEach(function (s, i) { if (s.offsetTop <= mid) current = i; });
+
+      var target = Math.min(slides.length - 1, Math.max(0, current + delta));
+      slides[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Animated count-up for hero numbers (any element with class "hero-number" and a data-target)
+    function animateCount(el) {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const duration = 1200;
+      const start = performance.now();
+      el._animGen = (el._animGen || 0) + 1;
+      const gen = el._animGen;
+
+      function format(v) {
+        return prefix + v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+      }
+
+      function tick(now) {
+        if (el._animGen !== gen) return;
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = format(eased * target);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = format(target);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Replay every slide's entrance animations each time it scrolls into view.
+    var ANIMATED_SELECTOR = '.hero-delta, .rank-row, .dot-ring, .logo-mark, .dot-value, ' +
+      '.donut-wrap, .donut-seg, .grid-cell, .health-row, .seg, .waste-col, .dot-cell, ' +
+      '.param-row, .formula-chip, .cover-logo-row, .cover-kicker, .cover-title, ' +
+      '.cover-subtitle, .cover-meta, .verdict-card, .verdict-bottom-line, ' +
+      '.takeaway-bar, .axis-line.animate';
+
+    function restartSlideAnimations(slide) {
+      var els = slide.querySelectorAll(ANIMATED_SELECTOR);
+      // Toggle animation-name only (not the "animation" shorthand) so each
+      // element's own inline animation-delay (used for staggering) survives the reset.
+      els.forEach(function (el) { el.style.animationName = 'none'; });
+      void slide.offsetWidth; // force reflow so the browser registers the reset
+      els.forEach(function (el) { el.style.animationName = ''; });
+
+      slide.querySelectorAll('.hero-number[data-target]').forEach(animateCount);
+    }
+
+    // Edge-triggered with hysteresis: fire once when a slide crosses UP through 80%
+    // visible, and only re-arm once it has mostly left the viewport (< 20%). Without
+    // the "already played" gate, the browser's separate callbacks for each threshold
+    // it crosses (e.g. 50% then 100%) would each pass the check and replay twice.
+    var slidePlayed = new WeakMap();
+
+    var slideObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var played = slidePlayed.get(entry.target) || false;
+        var ratio = entry.intersectionRatio;
+
+        if (!played && entry.isIntersecting && ratio >= 0.8) {
+          restartSlideAnimations(entry.target);
+          slidePlayed.set(entry.target, true);
+        } else if (played && ratio < 0.2) {
+          slidePlayed.set(entry.target, false);
+        }
+      });
+    }, { threshold: [0, 0.2, 0.8] });
+
+    document.querySelectorAll('.slide').forEach(function (slide) {
+      slideObserver.observe(slide);
+    });
+
+    // Funnel x Sentiment comment grid (YouTube)
+    var commentData = {
+      'purchase-negative': [],
+      'purchase-neutral': [],
+      'purchase-positive': [],
+      'consideration-negative': [
+        "Why you shouln't buy Tanishq diamonds. They are giving own certificates which are graded on basis of traditional 4C's and so decides value. People should give importance for lab grown diamonds rather than natural diamonds.",
+        "Price please",
+        "0:43"
+      ],
+      'consideration-neutral': [
+        "Girl's name please.",
+        "Collection name plz",
+        "Who made this song i want to hear entire song",
+        "I NEED THE SONGGGGG TANISHQ PLEASE RELEASE THE SONG",
+        "Tv me yeh ad aana band hogaya kya?"
+      ],
+      'consideration-positive': [],
+      'awareness-negative': [
+        "No match of hairstyle nor the styling. The jewels are of no match. I think other actors would have made it good like pooja hegde",
+        "Terrible hairstyle 😂",
+        "Over acting by the female lead. Looks very unnatural",
+        "She looks like a male with wig on",
+        "Please don't recommend this channel"
+      ],
+      'awareness-neutral': [
+        "Jewellery achhi hoti hai, par ad kabhi achhi nahi hoti tanishq ki.",
+        "Im obsessed with song rn🤌 IS THERE A FULL SONG??",
+        "The expression by the child at 0:35 sec is just sublime, the making of a future star",
+        "Miss India runner up",
+        "I saw the first one on news paper 😮"
+      ],
+      'awareness-positive': [
+        "Ananya is looking like a goddess. Pure beauty nothing else ❤",
+        "The song is so good. Absolutely in love with it. And the colour scheme, dress combination, the lighting. Really a good ad.",
+        "Tanishq advertisement always takes to the path of hope . It encourage to make your special days memorable",
+        "I am watching this add more than 10times how she is looking beautiful 😍",
+        "Songs in tanishq ads are just awesome....."
+      ],
+      'generic-positive': [
+        "Who ever is behind Tanishq song ideas needs a raise 📈 songs are so ✨",
+        "I love this amazing soundtrack thats why i came here..we need a full music video of that 🥰🤟",
+        "The small girl is cute and her acting is good, and the song is fantastic.",
+        "Good Ad",
+        "Everything is awesome, but that little girl she is adorable expression 😊"
+      ]
+    };
+
+    // Instagram comment grid
+    var commentDataIG = {
+      'purchase-negative': [],
+      'purchase-neutral': [
+        "@tanishqjewellery okay I'll doing shortly"
+      ],
+      'purchase-positive': [
+        "I want to buy this product"
+      ],
+      'consideration-negative': [
+        "Promotion h ya real 😭",
+        "Plz start one time investment plan same as malabar golden guds scheme",
+        "@tanishqjewellery price pls for the chains, neck pieces",
+        "Naan kooda payanthutten 😓",
+        "Dear @Tanishq (Tata Group), I have a serious concern regarding your gold buyback policy. When customers purchase gold jewellery, we pay gold value, making charges and GST. However, when we sell the same jewellery back to Tanishq, the buyback value is reduced…"
+      ],
+      'consideration-neutral': [
+        "Price please",
+        "Can please send me the product code so I can visit the store and place an order.",
+        "Can I get the code of the choker in pic 5 pls",
+        "Hi may I know haaram details",
+        "This collection codes pls"
+      ],
+      'consideration-positive': [
+        "🙌 Gorgeous!  Price please",
+        "Beautiful. I would like to have it",
+        "Price please.. wonderful design",
+        "Stunning! Price please",
+        "Simply super please mention the piece details of the piece"
+      ],
+      'awareness-negative': [
+        "I thought she got married 😭😭😭",
+        "This is an ad right? Not her wedding right? Please",
+        "Add is very poor",
+        "@rivaahbytanishq only running ads. Not even big city like Banglore Hyderabad stores have more than 2-3 pieces of each specific category. When we customer look at these pieces on ad, we enquire. Customer service not able to provide details of pieces shown in ad. So poorly managed",
+        "I'm so frustrated with Tanishq Rivana Gold scheme, can someone help me to resolve my concern at earliest."
+      ],
+      'awareness-neutral': [
+        "I thought it's her marriage!",
+        "i thought it was real wedding 😂",
+        "For a sec I think it's real",
+        "who's the model",
+        "What's name is this collection"
+      ],
+      'awareness-positive': [
+        "One thing I noticed is how much younger the bride looks in this ad—she looks so fresh, radiant, and lovely! 🥰",
+        "I love how they didn't straighten her hair like a stereotypical bridal look",
+        "I love how they displayed a curly haired gurl 😍😍",
+        "From sketch to reality, this design is a masterclass in fine jewelry. The rich tones of the carved pink tourmaline mixed with subtle green accents make it look straight out of a royal fairytale! 👑💎",
+        "Mini heart attack😍"
+      ],
+      'generic-positive': [
+        "The best one of the series. A successful Indian wedding is one where the MIL and DIL become besties!❤️",
+        "Bride so pretty 😍❤️ her smile ok in second photo is ❤️ pure love 🥰",
+        "My favorite actress wedding happened wow 😍🤩",
+        "Y are u soo pretty 😍",
+        "Her smile 💕😍"
+      ]
+    };
+
+    var stageLabels = { purchase: 'Purchase', consideration: 'Consideration', awareness: 'Awareness', generic: 'Generic' };
+    var sentimentColors = { negative: '#e0685c', neutral: '#7a95c4', positive: '#3ec277' };
+    var sentimentColorsIG = { negative: '#e0685c', neutral: '#7a95c4', positive: '#e1306c' };
+
+    function renderCommentsInto(panelId, dataSet, colors, key) {
+      var panel = document.getElementById(panelId);
+      var parts = key.split('-');
+      var stage = parts[0], sentiment = parts[1];
+      var items = dataSet[key] || [];
+
+      var tagHtml = '<div class="comment-panel-tag">' +
+        '<span style="background:' + colors[sentiment] + '22;color:' + colors[sentiment] + '">' + sentiment.charAt(0).toUpperCase() + sentiment.slice(1) + '</span>' +
+        '<span style="background:#eee;color:var(--text)">' + stageLabels[stage] + '</span>' +
+        '</div>';
+
+      var bodyHtml;
+      if (items.length === 0) {
+        bodyHtml = '<div class="comment-empty">No comments in this segment.</div>';
+      } else {
+        bodyHtml = items.map(function (text) {
+          return '<div class="comment-item">' + text + '</div>';
+        }).join('');
+      }
+
+      panel.innerHTML = tagHtml + bodyHtml;
+    }
+
+    function renderComments(key) {
+      renderCommentsInto('comment-panel', commentData, sentimentColors, key);
+    }
+
+    function renderCommentsIG(key) {
+      renderCommentsInto('comment-panel-ig', commentDataIG, sentimentColorsIG, key);
+    }
+
+    document.querySelectorAll('.grid-cell').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isIG = btn.dataset.source === 'ig';
+        var scope = isIG ? '[data-source="ig"]' : '.grid-cell:not([data-source="ig"])';
+        document.querySelectorAll(scope).forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        if (isIG) {
+          renderCommentsIG(btn.dataset.key);
+        } else {
+          renderComments(btn.dataset.key);
+        }
+      });
+    });
+
+    renderComments('generic-positive');
+    renderCommentsIG('generic-positive');
+  </script>
+
+</body>
+</html>
