@@ -1354,6 +1354,9 @@
   /* ---- scale-to-fit: the slide is designed at 1280x720 and scaled as a whole ---- */
   :root { --s: 1; --gut: 24px; }
   html, body { overflow-x: hidden; }
+  /* stop mobile browsers from enlarging paragraph text (Chrome font boosting, iOS landscape text inflation),
+     which pushes the bottom of dense slides out of the 1280x720 frame */
+  html { -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; text-size-adjust: 100%; }
   .deck { padding: var(--gut); gap: var(--gut); }
   .slide-frame { position: relative; flex: none; width: calc(var(--slide-width) * var(--s)); height: calc(var(--slide-height) * var(--s)); }
   .slide-frame > .slide { position: absolute; left: 0; top: 0; transform: scale(var(--s)); transform-origin: 0 0; }
@@ -1361,15 +1364,12 @@
   body.fs-mode .slide-frame { width: 100vw; height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; background: #000; }
   body.fs-mode .slide-frame > .slide { width: var(--slide-width); height: var(--slide-height); left: 50%; top: 50%;
     transform: translate(-50%, -50%) scale(var(--s)); transform-origin: 50% 50%; scroll-snap-align: none; }
-  .rotate-hint { display: none; font: 600 12px/1.4 system-ui, sans-serif; color: var(--muted, #666); text-align: center; padding: 0 12px; }
-  @media (orientation: portrait) and (max-width: 700px) { .rotate-hint { display: block; } }
   @media (max-width: 900px), (max-height: 500px) {
     .fab { width: 36px; height: 36px; }
     .fab svg { width: 14px; height: 14px; }
     .fab-fullscreen { top: 8px; right: 8px; } .fab-download { bottom: 8px; right: 8px; }
   }
   @media print {
-    .rotate-hint { display: none !important; }
     .slide-frame { position: static; width: auto; height: auto; break-after: page; page-break-after: always; }
     .slide-frame:last-child { break-after: auto; page-break-after: auto; }
     .slide-frame > .slide { position: relative; transform: none !important; break-after: auto; page-break-after: auto; }
@@ -1402,7 +1402,6 @@
   </button>
 
   <div class="deck">
-    <div class="rotate-hint">Turn your phone sideways for a larger view.</div>
 
     <div class="slide-frame"><section class="slide title-cover">
       <div class="cover-logo-row">
